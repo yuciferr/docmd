@@ -158,6 +158,14 @@
 
     <%- pluginBodyScriptsHtml || '' %>
     
+    <% if (config.companyTools && config.companyTools.length > 0) { %>
+    <script>
+      // Inject company tools configuration
+      window.docmdConfig = window.docmdConfig || {};
+      window.docmdConfig.companyTools = <%- JSON.stringify(config.companyTools) %>;
+    </script>
+    <% } %>
+    
     <% if (sponsor && sponsor.enabled) { %>
     <div class="sponsor-ribbon">
         <a href="<%= sponsor.link %>" target="_blank" rel="noopener noreferrer" class="sponsor-link">
@@ -172,5 +180,25 @@
         <%- renderIcon('arrow-up', { class: 'scroll-icon' }) %>
     </button>
     <% } %>
+    
+    <!-- Global Search Modal -->
+    <div id="global-search-modal" class="global-search-modal">
+        <div class="global-search-backdrop"></div>
+        <div class="global-search-container">
+            <div class="global-search-header">
+                <svg class="global-search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="text" id="global-search-input" class="global-search-input" placeholder="Search documentation..." autocomplete="off" />
+                <kbd class="global-search-kbd">ESC</kbd>
+            </div>
+            <div id="global-search-results" class="global-search-results"></div>
+            <div class="global-search-footer">
+                <div class="global-search-hint">
+                    <kbd>↑</kbd><kbd>↓</kbd> to navigate
+                    <kbd>↵</kbd> to select
+                    <kbd>ESC</kbd> to close
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
