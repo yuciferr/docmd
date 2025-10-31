@@ -62,6 +62,17 @@ module.exports = {
   // UI Enhancements
   scrollToTop: true, // Enable/disable floating scroll-to-top button
 
+  // Company/Project Quick Access Tools
+  // Display quick access buttons to your company tools on the dashboard
+  companyTools: [
+    { name: 'GitHub', url: 'https://github.com/your-org', icon: '🐙' },
+    { name: 'Jira', url: 'https://your-org.atlassian.net', icon: '📋' },
+    { name: 'Website', url: 'https://yourcompany.com', icon: '🌐' },
+    { name: 'Dokploy', url: 'https://dokploy.yourcompany.com', icon: '🚀' },
+    { name: 'Vault', url: 'https://vault.yourcompany.com', icon: '🔐' },
+    { name: 'Monitoring', url: 'https://monitoring.yourcompany.com', icon: '📊' },
+  ],
+
   // Plugins Configuration (Object format)
   // Plugins are configured here. docmd will look for these keys.
   plugins: {
