@@ -64,15 +64,36 @@
                 <% } %>
                 <h1><%= pageTitle %></h1>
             </div>
-            <% if (theme && theme.enableModeToggle && theme.positionMode === 'top') { %>
             <div class="header-right">
+                <% if (gitInfo && (gitInfo.lastUpdated || gitInfo.editUrl)) { %>
+                <div class="page-meta">
+                    <% if (gitInfo.lastUpdated) { %>
+                    <span class="meta-item last-updated">
+                        <%- renderIcon('clock', { class: 'meta-icon' }) %>
+                        <span class="meta-text">Updated <%= gitInfo.lastUpdatedFormatted %></span>
+                    </span>
+                    <% } %>
+                    <% if (gitInfo.editUrl) { %>
+                    <a href="<%= gitInfo.editUrl %>" target="_blank" rel="noopener noreferrer" class="meta-item edit-link">
+                        <%- renderIcon('pencil', { class: 'meta-icon' }) %>
+                        <span class="meta-text">Edit this page</span>
+                    </a>
+                    <% } %>
+                </div>
+                <% } %>
+                <button id="copy-page-button" class="meta-item copy-page-button" aria-label="Copy page content" title="Copy page content">
+                    <%- renderIcon('copy', { class: 'meta-icon copy-icon' }) %>
+                    <%- renderIcon('check', { class: 'meta-icon check-icon' }) %>
+                    <span class="meta-text">Copy content</span>
+                </button>
+                <% if (theme && theme.enableModeToggle && theme.positionMode === 'top') { %>
                 <button id="theme-toggle-button" aria-label="Toggle theme" class="theme-toggle-button theme-toggle-header">
-                    <%# renderIcon is available in the global EJS scope from html-generator %>
                     <%- renderIcon('sun', { class: 'icon-sun' }) %>
                     <%- renderIcon('moon', { class: 'icon-moon' }) %>
                 </button>
+                <% } %>
             </div>
-            <% } %>
+            <div class="scroll-progress-bar"></div>
         </div>
         <main class="content-area">
             <div class="content-layout">
@@ -147,6 +168,12 @@
             <span class="sponsor-text"><%= sponsor.title %></span>
         </a>
     </div>
+    <% } %>
+    
+    <% if (config.scrollToTop) { %>
+    <button id="scroll-to-top" class="scroll-to-top-button" aria-label="Scroll to top" title="Scroll to top">
+        <%- renderIcon('arrow-up', { class: 'scroll-icon' }) %>
+    </button>
     <% } %>
 </body>
 </html>

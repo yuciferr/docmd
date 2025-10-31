@@ -47,6 +47,21 @@ module.exports = {
   autoTitleFromH1: true, // Set to true to automatically use the first H1 as page title
   copyCode: true, // Enable/disable the copy code button on code blocks
 
+  // Git Integration Configuration
+  // Automatically extract git metadata for documentation pages
+  gitIntegration: {
+    enabled: true,                    // Enable/disable git integration features
+    repository: 'https://github.com/mgks/docmd', // GitHub repository URL
+    branch: 'main',                   // Default branch name
+    docsPath: 'docs',                 // Path to docs folder in repository
+    editUrl: true,                    // Show "Edit on GitHub" link
+    lastUpdated: true,                // Show last updated date from git
+    contributors: false,              // Show contributors list (can be slow for large repos)
+  },
+
+  // UI Enhancements
+  scrollToTop: true, // Enable/disable floating scroll-to-top button
+
   // Plugins Configuration (Object format)
   // Plugins are configured here. docmd will look for these keys.
   plugins: {

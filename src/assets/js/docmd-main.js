@@ -220,6 +220,108 @@ function syncBodyTheme() {
   }
 }
 
+// --- Scroll to Top Button Logic ---
+function initializeScrollToTop() {
+  const scrollButton = document.getElementById('scroll-to-top');
+  if (!scrollButton) return;
+
+  // Show/hide button based on scroll position
+  function toggleButtonVisibility() {
+    if (window.scrollY > 300) {
+      scrollButton.classList.add('visible');
+    } else {
+      scrollButton.classList.remove('visible');
+    }
+  }
+
+  // Scroll to top when button is clicked
+  scrollButton.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+
+  // Listen to scroll events
+  window.addEventListener('scroll', toggleButtonVisibility);
+  
+  // Initial check
+  toggleButtonVisibility();
+}
+
+// --- Scroll Progress Bar Logic ---
+function initializeScrollProgress() {
+  const progressBar = document.querySelector('.scroll-progress-bar');
+  if (!progressBar) return;
+
+  function updateScrollProgress() {
+    const windowHeight = window.innerHeight;
+    const documentHeight = document.documentElement.scrollHeight;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    
+    // Calculate scroll percentage
+    const scrollableHeight = documentHeight - windowHeight;
+    const scrollPercentage = (scrollTop / scrollableHeight) * 100;
+    
+    // Update progress bar width
+    progressBar.style.width = `${Math.min(scrollPercentage, 100)}%`;
+  }
+
+  // Listen to scroll events
+  window.addEventListener('scroll', updateScrollProgress);
+  
+  // Initial update
+  updateScrollProgress();
+}
+
+// --- Copy Page Content Logic ---
+function initializeCopyPageButton() {
+  const copyButton = document.getElementById('copy-page-button');
+  if (!copyButton) return;
+
+  copyButton.addEventListener('click', async () => {
+    try {
+      // Get the main content area
+      const mainContent = document.querySelector('.main-content');
+      if (!mainContent) return;
+
+      // Get all text content including code blocks
+      let textContent = '';
+      
+      // Get the page title
+      const pageTitle = document.querySelector('.page-header h1');
+      if (pageTitle) {
+        textContent += pageTitle.textContent.trim() + '\n\n';
+      }
+
+      // Clone the content to avoid modifying the original
+      const contentClone = mainContent.cloneNode(true);
+      
+      // Remove navigation elements
+      const navElements = contentClone.querySelectorAll('.page-navigation');
+      navElements.forEach(el => el.remove());
+
+      // Get text content
+      textContent += contentClone.innerText;
+
+      // Copy to clipboard
+      await navigator.clipboard.writeText(textContent);
+      
+      // Show success state
+      copyButton.classList.add('copied');
+      
+      // Reset after 2 seconds
+      setTimeout(() => {
+        copyButton.classList.remove('copied');
+      }, 2000);
+      
+    } catch (err) {
+      console.error('Failed to copy content:', err);
+      alert('Failed to copy content. Please try again.');
+    }
+  });
+}
+
 // --- Main Execution ---
 document.addEventListener('DOMContentLoaded', () => {
   syncBodyTheme(); // Sync body theme with html theme
@@ -229,4 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initializeCopyCodeButtons();
   initializeCollapsibleNav();
   initializeSidebarScroll();
+  initializeScrollToTop();
+  initializeScrollProgress();
+  initializeCopyPageButton();
 });
