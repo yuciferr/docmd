@@ -7,6 +7,7 @@ const { createMarkdownItInstance } = require('./file-processor');
 const { generateSeoMetaTags } = require('../plugins/seo');
 const { generateAnalyticsScripts } = require('../plugins/analytics');
 const { renderIcon } = require('./icon-renderer');
+const { getGitInfo, formatDate } = require('./git-info');
 
 // Create a markdown instance for inline rendering
 let mdInstance = null;
@@ -66,10 +67,19 @@ async function generateHtmlPage(templateData) {
     const {
         content, siteTitle, navigationHtml,
         relativePathToRoot, config, frontmatter, outputPath,
-        prevPage, nextPage, currentPagePath, headings
+        prevPage, nextPage, currentPagePath, headings, filePath
     } = templateData;
 
     const pageTitle = frontmatter.title;
+
+    // Get git information for the current file
+    let gitInfo = null;
+    if (filePath) {
+        gitInfo = getGitInfo(filePath, config);
+        if (gitInfo && gitInfo.lastUpdated) {
+            gitInfo.lastUpdatedFormatted = formatDate(gitInfo.lastUpdated);
+        }
+    }
 
     // Process plugins to get their HTML contributions
     const pluginOutputs = await processPluginHooks(
@@ -127,6 +137,7 @@ async function generateHtmlPage(templateData) {
         headings: headings || [],
         isActivePage,
         frontmatter,
+        gitInfo,
         config: config,
         ...pluginOutputs,
     };

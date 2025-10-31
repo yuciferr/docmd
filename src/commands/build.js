@@ -328,6 +328,7 @@ async function buildSite(configPath, options = { isDev: false, preserve: false, 
         nextPage: nextPage,
         currentPagePath: normalizedPath,
         headings: headings || [],
+        filePath: filePath,
       };
 
       const pageHtml = await generateHtmlPage(pageDataForTemplate);
