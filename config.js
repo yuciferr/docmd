@@ -106,84 +106,82 @@ module.exports = {
   // Navigation Structure (Sidebar)
   // Icons are kebab-case names from Lucide Icons (https://lucide.dev/)
   navigation: [
-      { title: 'Welcome', path: '/', icon: 'feather' },
       { title: 'Overview', path: '/overview', icon: 'home' },
-      // { title: 'Support the Project', path: 'https://github.com/sponsors/mgks', icon: 'heart', external: true },
       {
-        title: 'Getting Started',
-        icon: 'rocket',
-        path: '/getting-started/',
-        children: [
-          { title: 'Installation', path: '/getting-started/installation', icon: 'download' },
-          { title: 'Basic Usage', path: '/getting-started/basic-usage', icon: 'play' },
-        ],
-      },
-      {
-        title: 'Content',
-        icon: 'layout-template',
-        path: '/content/',
+        title: 'How to use docmd?',
+        icon: 'book-open',
         collapsible: true,
         children: [
-          { title: 'Frontmatter', path: '/content/frontmatter', icon: 'file-text' },
-          { title: 'Markdown Syntax', path: '/content/markdown-syntax', icon: 'code-2' },
-          { title: 'Images', path: '/content/images', icon: 'image' },
-          { title: 'Mermaid Diagrams', path: '/content/mermaid', icon: 'network' },
           {
-            title: 'Custom Containers',
-            path: '/content/containers/',
-            icon: 'box',
+            title: 'Getting Started',
+            icon: 'rocket',
+            path: '/getting-started/',
+            children: [
+              { title: 'Installation', path: '/getting-started/installation', icon: 'download' },
+              { title: 'Basic Usage', path: '/getting-started/basic-usage', icon: 'play' },
+            ],
+          },
+          {
+            title: 'Content',
+            icon: 'layout-template',
+            path: '/content/',
             collapsible: true,
             children: [
-              { title: 'Callouts', path: '/content/containers/callouts', icon: 'megaphone' },
-              { title: 'Cards', path: '/content/containers/cards', icon: 'panel-top' },
-              { title: 'Steps', path: '/content/containers/steps', icon: 'list-ordered' },
-              { title: 'Tabs', path: '/content/containers/tabs', icon: 'columns-3' },
-              { title: 'Buttons', path: '/content/containers/buttons', icon: 'mouse-pointer-click' },
-              { title: 'Nested Containers', path: '/content/containers/nested-containers', icon: 'folder-tree' },
-            ]
+              { title: 'Frontmatter', path: '/content/frontmatter', icon: 'file-text' },
+              { title: 'Markdown Syntax', path: '/content/markdown-syntax', icon: 'code-2' },
+              { title: 'Images', path: '/content/images', icon: 'image' },
+              { title: 'Mermaid Diagrams', path: '/content/mermaid', icon: 'network' },
+              {
+                title: 'Custom Containers',
+                path: '/content/containers/',
+                icon: 'box',
+                collapsible: true,
+                children: [
+                  { title: 'Callouts', path: '/content/containers/callouts', icon: 'megaphone' },
+                  { title: 'Cards', path: '/content/containers/cards', icon: 'panel-top' },
+                  { title: 'Steps', path: '/content/containers/steps', icon: 'list-ordered' },
+                  { title: 'Tabs', path: '/content/containers/tabs', icon: 'columns-3' },
+                  { title: 'Buttons', path: '/content/containers/buttons', icon: 'mouse-pointer-click' },
+                  { title: 'Nested Containers', path: '/content/containers/nested-containers', icon: 'folder-tree' },
+                ]
+              },
+              { title: 'No-Style Pages', path: '/content/no-style-pages', icon: 'layout' },
+              { title: 'No-Style Example', path: '/content/no-style-example', icon: 'sparkles' },
+            ],
           },
-          { title: 'No-Style Pages', path: '/content/no-style-pages', icon: 'layout' },
-          { title: 'No-Style Example', path: '/content/no-style-example', icon: 'sparkles' },
+          { title: 'Configuration', path: '/configuration', icon: 'settings' },
+          {
+            title: 'Theming',
+            icon: 'palette',
+            path: '/theming/',
+            collapsible: true,
+            children: [
+              { title: 'Available Themes', path: '/theming/available-themes', icon: 'layout-grid' },
+              { title: 'Light & Dark Mode', path: '/theming/light-dark-mode', icon: 'sun-moon' },
+              { title: 'Custom CSS & JS', path: '/theming/custom-css-js', icon: 'file-code' },
+              { title: 'Icons', path: '/theming/icons', icon: 'pencil-ruler' },
+            ],
+          },
+          {
+            title: 'Plugins',
+            icon: 'puzzle',
+            path: '/plugins/',
+            collapsible: true,
+            children: [
+              { title: 'SEO & Meta Tags', path: '/plugins/seo', icon: 'search' },
+              { title: 'Analytics', path: '/plugins/analytics', icon: 'bar-chart' },
+              { title: 'Sitemap', path: '/plugins/sitemap', icon: 'map' },
+            ],
+          },
         ],
       },
-      { title: 'Configuration', path: '/configuration', icon: 'settings' },
-      {
-        title: 'Theming',
-        icon: 'palette',
-        path: '/theming/',
-        collapsible: true,
-        children: [
-          { title: 'Available Themes', path: '/theming/available-themes', icon: 'layout-grid' },
-          { title: 'Light & Dark Mode', path: '/theming/light-dark-mode', icon: 'sun-moon' },
-          { title: 'Custom CSS & JS', path: '/theming/custom-css-js', icon: 'file-code' },
-          { title: 'Icons', path: '/theming/icons', icon: 'pencil-ruler' },
-        ],
-      },
-      {
-        title: 'Plugins',
-        icon: 'puzzle',
-        path: '/plugins/',
-        collapsible: true,
-        children: [
-          { title: 'SEO & Meta Tags', path: '/plugins/seo', icon: 'search' },
-          { title: 'Analytics', path: '/plugins/analytics', icon: 'bar-chart' },
-          { title: 'Sitemap', path: '/plugins/sitemap', icon: 'map' },
-        ],
-      },
-      { title: 'CLI Commands', path: '/cli-commands', icon: 'terminal' },
-      { title: 'Deployment', path: '/deployment', icon: 'upload-cloud' },
-      { title: 'Contributing', path: '/contributing', icon: 'users-2' },
-
-      { title: 'GitHub', path: 'https://github.com/mgks/docmd', icon: 'github', external: true },
-      { title: 'Discussions', path: 'https://github.com/mgks/docmd/discussions', icon: 'message-square', external: true },
-      { title: 'Issues', path: 'https://github.com/mgks/docmd/issues', icon: 'badge-alert', external: true }
   ],
 
   pageNavigation: true, // Enable previous / next page navigation at the bottom of each page
 
   // Sponsor Ribbon Configuration
   sponsor: {
-    enabled: true,                    // Enable/disable the sponsor ribbon
+    enabled: false,                    // Enable/disable the sponsor ribbon
     title: 'Support docmd',     // Text to display on the ribbon
     link: 'https://github.com/sponsors/mgks', // URL for the sponsor link
   },
